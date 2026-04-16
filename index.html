@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Gold Price - Monday.com</title>
+    
+    <!-- Google Fonts: Use 'Outfit' for a modern, sleek look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Monday UI React CSS components (optional but great for monday styling)
+         Though we use custom UI here, it's good practice. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monday-ui-react-core@2/dist/main.css">
+    
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Background decorative elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <!-- Glassmorphism Card -->
+        <main class="glass-card">
+            <header class="card-header">
+                <div class="title-container">
+                    <div class="icon-pulse">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M12 22V12" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 7L12 12L2 7" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h1>Live Gold Price</h1>
+                </div>
+                <!-- Status pill -->
+                <div id="status-pill" class="status-pill loading">Connecting...</div>
+            </header>
+
+            <section class="price-section">
+                <div class="price-label">SPOT PRICE (EUR/oz)</div>
+                <div class="price-display">
+                    <span class="currency-symbol">&euro;</span>
+                    <span id="gold-price">---.--</span>
+                </div>
+                
+                <div class="change-indicator" id="price-change">
+                    <span id="change-arrow"></span>
+                    <span id="change-value">--.--</span>
+                    <span class="change-label">24h</span>
+                </div>
+            </section>
+
+            <footer class="card-footer">
+                <div class="timestamp">
+                    Last updated: <span id="last-updated">--:--:--</span>
+                </div>
+                <div class="data-source">
+                    Source: Yahoo Finance
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Monday SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/monday-sdk-js/dist/main.js"></script>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+</body>
+</html>
