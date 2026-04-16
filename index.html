@@ -62,10 +62,21 @@
                     Last updated: <span id="last-updated">--:--:--</span>
                 </div>
                 <div class="data-source">
-                    Source: Yahoo Finance
+                    Source: gold-api.com
                 </div>
             </footer>
         </main>
+        
+        <!-- Workflow Automation Sync Controls -->
+        <div class="sync-panel">
+            <p>Sync price to a specific Item on this Board:</p>
+            <div class="input-group">
+                <input type="text" id="item-id-input" placeholder="Item ID (e.g. 123456789)">
+                <input type="text" id="column-id-input" placeholder="Column ID (e.g. text)">
+            </div>
+            <button id="sync-button" class="btn-sync">Push to Workflow</button>
+            <div id="sync-status" class="sync-status">Ready</div>
+        </div>
     </div>
 
     <!-- Monday SDK -->

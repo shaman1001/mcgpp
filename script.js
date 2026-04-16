@@ -139,3 +139,92 @@ function init() {
 
 // Bootstrap
 document.addEventListener('DOMContentLoaded', init);
+
+// Monday Context State
+let currentBoardId = null;
+monday.listen('context', (res) => {
+    if (res.data.boardIds && res.data.boardIds.length > 0) {
+        currentBoardId = res.data.boardIds[0]; // widget context
+    } else if (res.data.boardId) {
+        currentBoardId = res.data.boardId; // board view context
+    }
+});
+
+// Sync Logic
+const syncButton = document.getElementById('sync-button');
+const itemIdInput = document.getElementById('item-id-input');
+const columnIdInput = document.getElementById('column-id-input');
+const syncStatus = document.getElementById('sync-status');
+
+syncButton.addEventListener('click', async () => {
+    const itemId = itemIdInput.value.trim();
+    const columnId = columnIdInput.value.trim();
+    
+    if (!itemId || !columnId) {
+        syncStatus.textContent = 'Error: Please provide Item ID & Column ID';
+        syncStatus.style.color = 'var(--danger)';
+        return;
+    }
+    
+    if (currentPrice === 0) {
+        syncStatus.textContent = 'Error: No price fetched yet';
+        syncStatus.style.color = 'var(--danger)';
+        return;
+    }
+
+    try {
+        syncButton.disabled = true;
+        syncStatus.textContent = 'Syncing to Monday.com...';
+        syncStatus.style.color = 'var(--text-muted)';
+        
+        const priceString = String(currentPrice);
+
+        // GraphQL Mutation to change column value
+        const query = `
+            mutation ($boardId: ID!, $itemId: ID!, $columnId: String!, $value: JSON!) {
+                change_column_value(
+                    item_id: $itemId,
+                    column_id: $columnId,
+                    board_id: $boardId, 
+                    value: $value
+                ) {
+                    id
+                }
+            }
+        `;
+        
+        // Value must be stringified JSON for Monday API
+        // For text columns, simple strings work. For numbers, use "123.4" 
+        const variables = {
+            boardId: currentBoardId ? Number(currentBoardId) : 0, 
+            itemId: Number(itemId),
+            columnId: columnId,
+            value: JSON.stringify(priceString) 
+        };
+        
+        if (variables.boardId === 0) {
+             console.warn("Board ID not found in context, attempting mutation anyway...");
+        }
+        
+        const res = await monday.api(query, { variables });
+        
+        if (res.errors) {
+            console.error(res.errors);
+            throw new Error(res.errors[0].message);
+        }
+
+        syncStatus.textContent = 'Successfully Synced! ✓';
+        syncStatus.style.color = 'var(--success)';
+        
+        // Micro-animation on success
+        syncButton.style.transform = 'scale(0.95)';
+        setTimeout(() => syncButton.style.transform = 'scale(1)', 150);
+
+    } catch (err) {
+        console.error('Sync failed', err);
+        syncStatus.textContent = `Failed: ${err.message}`;
+        syncStatus.style.color = 'var(--danger)';
+    } finally {
+        syncButton.disabled = false;
+    }
+});

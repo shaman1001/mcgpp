@@ -267,5 +267,79 @@ h1 {
 
 @keyframes highlightUpdate {
     0% { filter: brightness(1.5) drop-shadow(0 0 15px var(--gold-glow)); transform: scale(1.02); }
-    100% { filter: brightness(1) drop-shadow(0 0 0 transparent); transform: scale(1); }
+}
+
+/* Sync Controls */
+.app-container {
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sync-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    width: 100%;
+    max-width: 420px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sync-panel p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input {
+    width: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--gold-primary);
+}
+
+.btn-sync {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.8), rgba(212, 175, 55, 0.9));
+    color: #000;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-sync:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--gold-glow);
+}
+
+.btn-sync:active {
+    transform: translateY(0);
+}
+
+.sync-status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
 }
